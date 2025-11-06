@@ -46,7 +46,9 @@ These phases are implemented across four Python scripts:
 ### Purpose
 This script is core to defining the resistance strength component of FAIR. It constructs the baseline CSV used across the rest of the system for the aggregation of control strength up to each in scope MITRE ATT&CK Tactic. It builds a list of unique Mitigations using MITRE’s **Enterprise ATT&CK** JSON dataset (`enterprise-attack.json`), identifies all **course-of-action** objects (mitigations), and maps them to the **attack-patterns** (techniques) they mitigate. The reason for building it this way is to ensure the model can quickly adapt if/when MITRE ATT&CK is extended to include additional Mitigations or new mappings between Techniques and Mitigations. All you need to do is download the new Enterprise Attack JSON file and the model will populate the CSV with the latest information.
 
+
 Note: I haven't tested this yet, but in theory this would also allow the model to easily support the other MITRE ATT&CK matrices (ICS and Mobile) 
+
 
 Each mitigation is scored by:
 - How many techniques it mitigates.
@@ -81,7 +83,9 @@ Analysts can manually edit `Control_Min` and `Control_Max` within the generated 
 ### Purpose
 This script is central to enabling MITRE ATT&CK Technique aware risk modeling. Many threat intelligence feeds will provide details on the preferred or typical Techniques that threat actors utilize. The CSV template produce by this script allows and analyst to indicate what Techniques they are focused on modeling. This will then flow through the model to customize what Tactics and Mitigations are included in the simulations. This ensures the simulation only models **tactics and mitigations** that are relevant to the entity being analyzed (e.g., APT29, FIN7, or campaign C0017).
 
+
 The script generates `technique_relevance.csv`, which the analyst will use to **scope** the risk model to specific threat actors, malware families, or campaigns.
+
 
 ### Flow Summary
 1. Load the MITRE ATT&CK Enterprise JSON.  
@@ -112,11 +116,14 @@ This scoping directly influences which controls and tactics appear in the dashbo
 ### Purpose
 This script aggregates mitigation control strengths into **tactic-level** weighted averages, applies relevance filters, and generates an interactive **Plotly dashboard** that visualizes defensive posture across the MITRE ATT&CK kill chain.
 
+
 Some additional context on the *impact gating* reference below in the flow summary. The idea behind this logic is that there are some controls that not only reduce the likelihood/frequency of an event, but also can reduce the impact/magnitude of the event. Currently there are two controls within the model that do this. They are the Encrypt Sensitive Data and Data Backup mitigations. These controls can reduce the assessed impact of a successful event, but only under certain circumstances. 
 - The Encrypt Sensitive Data mitigation will reduce the secondary impacts (regulatory and reputational) if the Data Exfiltration Tactic is in scope for the assessment.
 - The Data Backup mitigation will reduce the primary impacts (productivity and response) only if the Data Backup Mitigation is tied to an in scope Impact Technique.
 
+
 There are also a number of Mitigations that are intentionally under-weighted in the control strength aggregation logic. The reason for this is that there are some controls that do not directly reduce the likelihood or impact of an event. These controls typically exist primarily to identify deviations in or to inform the scope of other controls. An example would be vulnerability scanning. Scanning systems on its own doesn't do anything to reduce risk. What it does is provide monitoring and insight in to the effectiveness of patching processes and can inform management's prioritization of future patching. This concept is laid out in the FAIR-CAM standard that you can find on the FAIR Institute site, if you are interested in learning more.
+
 
 ### Flow Summary
 1. Load ATT&CK dataset and mitigation relationships.  
@@ -150,7 +157,9 @@ There are also a number of Mitigations that are intentionally under-weighted in 
 ### Purpose
 This is where most of the **magic** happens! It is the **core simulation engine** that combines Bayesian inference with stochastic simulation. It uses the control strength outputs from the dashboard to simulate attack success and resulting financial loss distributions in a FAIR-consistent way.
 
+
 There is a lot going on in this script and I'll do my best to explain it all and the reasoning behind it. 
+
 
 Starting out there are the equivalents of all of the nodes in FAIR taxonomy, these are:
 - Threat Event Frequency (TEF): these are captured in the `CI_MIN_FREQ` and `CI_MAX_FREQ` variables. This model users a 90% confidence interval estimate of the minimum and maximum values to generate a lognormal distribution to represent the frequency that you expect your organization will encounter the threat actor(s) you are modeling.
@@ -160,7 +169,9 @@ Starting out there are the equivalents of all of the nodes in FAIR taxonomy, the
 -  Primary Losses: capture the types of losses that an analyst would expect to see in any successful event that relate to the organization that was attacked. These values are captured in `loss_q5_q95` variables as Productivity and ResponseContainment. These again are captured as 90% confidence intervals and represent dollars. In the default version of the script you will notice that the numbers use underscores instead of commas, this is standard for number in Python code. You can also enter these a simple integers without any under scores or commas.
 - Secondary Losses: captures losses that result from external parties responses to an event, such as customers or regulators. These losses are also captured in `loss_q5_q95` in the variables RegulatoryLegal and ReputationCompetitive. The secondary losses have another set of variables captured in `pareto_defaults`, also as RegulatoryLegal and ReputationCompetitive. This variable captures the small probability of very large (long tail) secondary losses that can materialize when an event is really bad (i.e. a very large amount of data is lost or you are the source of a very significant supply chain event, such as the SolarWinds breach).
 
+
 There are several other variables that play varying roles in the model that are included in the table below. But the ones described above are the primary ones I assume analysts would want to tune to their environment.
+
 
 ### Flow Summary
 1. **Load control strengths** from the dashboard summary or fallback SME map.  
@@ -260,7 +271,9 @@ This design allows analysts to plug in new threat profiles or updated control da
 
 While the public model includes the four standalone scripts described above, I will discuss here how I have personally enhance and extended the functionality. What I describe is my own implementation of a simple program that functions as an **autonomous FAIR–MITRE risk analysis Agent** running inside a Docker container.
 
+
 This is included as inspiration to show you what is possible using the core scripts as a starting point.
+
 
 ### Core Agent Capabilities
 - **Automated daily actor assessments** pulling live threat data (e.g., CISA KEV, Mandiant, MITRE).  
@@ -269,13 +282,18 @@ This is included as inspiration to show you what is possible using the core scri
 - **Self-healing file logic**, ensuring outputs persist across container restarts.  
 - **Automatic detection of ATT&CK dataset updates.**
 
+
 The Agent has a number of capabilities that help streamline the process of performing threat group (MITRE ATT&CK Procedures) risk analyses. The Agent currently extracts all of the threat actors from the MITRE ATT&CK JSON file discussed above. It then compares that list of threat actors against a list of threat intelligence blog RSS feeds to understand how often those threat actors are mentioned. Using this data the Agent can provide a score for each threat actor representing its estimate of which threat actors are of greatest concern. I then have access to a web UI that allows me to provide my own input on the automated scoring, pushing particular threat actors up or down the list.
+
 
 The Agent then uses the scores to perform an automated risk analysis, using the core MCMC model scripts, for the top two threat actors. In performing the analysis it is able to generate the appropriate Technique Relevance CSV for each threat actor to ensure the analysis is reflective of the particular attack path(es) the actors utilize. Once the analysis is complete it then sends me a email containing the summary risk analysis results and the loss exceedance curves for those two threat actors.
 
+
 From there it then applies an adjustment to the scores to the threat actors that have been assessed to push them down the list, so the following day it can assess two more threat actors.
 
+
 Now this is great, but it also has a number of limitations. The Agent currently can only run the risk analyses using the default assumptions I have provided to it. It does not have the ability to change any of the variables such as TEF, Control Strength, Loss Magnitudes, etc. This has then lead me to begin thinking about the next evolution of the model and Agent.
+
 
 ### Conceptual LLM Integration (Future Enhancement)
 The next stage of development involves integrating a **Language Model (LLM)** layer to make the Agent self-tuning and context-aware.  
@@ -285,9 +303,12 @@ Planned functions include:
 - **Human-in-the-loop Feedback:** Human reviewers approve or adjust LLM-suggested parameter updates, creating a feedback learning cycle.  
 - **Threat Intelligence Parsing:** The LLM automatically extracts relevant ATT&CK techniques from narrative threat reports to seed the relevance CSV.
 
+
 This is all still very preliminary, but ultimately the aim would be to create an autonomous tier one **Agentic AI** risk analyst. That could leverage the core risk model in conjunction with MITRE ATT&CK Procedures, threat intelligence blogs and other sources to automatically perform risk analysis of the threat actors of greatest concern to an organization. The Agent would be able to adjust and log it s assumptions, perform the risk analysis, and receive feedback on those assumptions to inform/refine future analysis.
 
+
 At the end of the day I don't think this Agent could ever fully replace a human risk analyst, but I do think it could function pretty well as a tier one analyst and/or at the very least provide an initial analysis that could then be refined by a human analyst. 
+
 
 ---
 
