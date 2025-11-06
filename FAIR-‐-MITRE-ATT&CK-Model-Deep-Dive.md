@@ -234,6 +234,7 @@ There are several other variables that play varying roles in the model that are 
 
 ### Outputs
 - CSVs summarizing raw results and AAL/SLE statistics.
+<img alt="Example_Analysis_CSV_Output" src="https://github.com/user-attachments/assets/4f494994-0967-45e1-b9b0-fedef162c1d3" style="width:50%; height:auto;" />
 - Dashboard PNGs: posterior distributions, ALE histograms, loss exceedance curves.
 <img alt="Example_Analysis_Charts" src="https://github.com/user-attachments/assets/e9855f9c-7cbc-4430-b5df-b2acdf964f6e" style="width:50%; height:auto;" />
 - Optional per-tactic parameter export via `--print-control-strengths`.
