@@ -238,11 +238,11 @@ There are several other variables that play varying roles in the model that are 
 - Optional per-tactic parameter export via `--print-control-strengths`.
 
 
-**Example Analysis Results Visualizations:**
+**Example Analysis Results CSV Files:**
 <img alt="Example_Analysis_CSV_Output" src="https://github.com/user-attachments/assets/4f494994-0967-45e1-b9b0-fedef162c1d3" style="width:50%; height:auto;" />
 
 
-**Example Analysis Results CSV Files:**
+**Example Analysis Results Visualizations:**
 <img alt="Example_Analysis_Charts" src="https://github.com/user-attachments/assets/e9855f9c-7cbc-4430-b5df-b2acdf964f6e" style="width:50%; height:auto;" />
 
 ---
