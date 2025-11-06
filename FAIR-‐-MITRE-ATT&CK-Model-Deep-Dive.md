@@ -299,6 +299,10 @@ The Agent has a number of capabilities that help streamline the process of perfo
 The Agent then uses the scores to perform an automated risk analysis, using the core MCMC model scripts, for the top two threat actors. In performing the analysis it is able to generate the appropriate Technique Relevance CSV for each threat actor to ensure the analysis is reflective of the particular attack path(es) the actors utilize. Once the analysis is complete it then sends me a email containing the summary risk analysis results and the loss exceedance curves for those two threat actors.
 
 
+**Example Daily Email:**
+<img alt="Email_Risk_Analysis_Email" src="https://github.com/user-attachments/assets/f9e5fbb1-9566-4fee-8da8-f6735acc44a4" style="width:50%; height:auto;" />
+
+
 From there it then applies an adjustment to the scores to the threat actors that have been assessed to push them down the list, so the following day it can assess two more threat actors.
 
 
