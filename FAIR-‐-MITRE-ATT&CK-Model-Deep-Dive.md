@@ -4,7 +4,8 @@
 ---
 ## FAIR + MITRE ATT&CK vs Theats: this model fights back!
 
-<img alt="Comicbook_Style_Model_Image" src="https://github.com/user-attachments/assets/ad25643e-02cb-468b-99b4-a11047abff86" style="width:50%; height:auto;" />
+<img width="204" height="306" alt="ChatGPT Image Nov 5, 2025, 02_53_21 PM" src="https://github.com/user-attachments/assets/516836e1-3bf3-4202-b743-d55102b178b8" />
+
 
 Ever wondered what happens when FAIR meets MITRE ATT&CK (and a little Bayesian magic)? This FAIR-MITRE model doesn’t just map threats — it thinks like an attacker, adapting across the kill chain and quantifying financial impact. Security leaders deserve more than red-amber-green dashboards — they deserve data-driven decisions with real financial context. This model was designed to provide that.
 
