@@ -268,6 +268,8 @@ This design allows analysts to plug in new threat profiles or updated control da
 ---
 
 ## 6. Agent / Docker Enhancements
+**Notes: At this time I am not planning nor am I willing to share the code for the risk analysis Agent. That is a potential level of risk/exposure I am not willing to personally assume.**
+
 
 While the public model includes the four standalone scripts described above, I will discuss here how I have personally enhance and extended the functionality. What I describe is my own implementation of a simple program that functions as an **autonomous FAIR–MITRE risk analysis Agent** running inside a Docker container.
 
