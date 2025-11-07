@@ -2,7 +2,7 @@
 *(Technical Reference & Implementation Overview)*
 
 ---
-## FAIR + MITRE ATT&CK vs Theats: this model fights back!
+## FAIR + MITRE ATT&CK vs Threats: This model fights back!
 
 <img width="204" height="306" alt="ChatGPT Image Nov 5, 2025, 02_53_21 PM" src="https://github.com/user-attachments/assets/516836e1-3bf3-4202-b743-d55102b178b8" />
 
@@ -11,16 +11,16 @@ Ever wondered what happens when FAIR meets MITRE ATT&CK (and a little Bayesian m
 
 ## Introduction
 
-In this article I will provide a detailed, behind-the-scenes walkthrough of the **FAIR–MITRE ATT&CK Quantitative Risk Modeling Framework**, covering how each script functions, how data flows between them, how analysts and developers can tune variables to explore alternate threat or control scenarios, and some insight it my though process for some of the design choices and baked in assumptions.
+In this article I will provide a detailed, behind-the-scenes walkthrough of the **FAIR–MITRE ATT&CK Quantitative Risk Modeling Framework**, covering how each script functions, how data flows between them, how analysts and developers can tune variables to explore alternate threat or control scenarios, and some insight into my thought process for some of the design choices and baked-in assumptions.
 
 Unlike the README, which focuses on *how to run* the model, this guide explains *how the model works* — diving into the computational and probabilistic logic underpinning the system.
 
-By the end, readers will understand how the framework ties together:
+By the end, I hope you will understand how the framework ties together:
 - MITRE ATT&CK’s structured threat and control ontology
 - FAIR’s loss-based risk modeling
 - Bayesian inference (via PyMC)
 - Stochastic simulation logic and adaptability modeling
-- And finally,some insight into what I personally am doing with the model using an autonomous Agent container.
+- And finally, some insight into what I personally am doing with the model using an autonomous Agent container.
 
 ---
 
@@ -47,10 +47,10 @@ These phases are implemented across four Python scripts:
 ## 1. `build_mitigation_influence_template.py`
 
 ### Purpose
-This script is core to defining the resistance strength component of FAIR. It constructs the baseline CSV used across the rest of the system for the aggregation of control strength up to each in scope MITRE ATT&CK Tactic. It builds a list of unique Mitigations using MITRE’s **Enterprise ATT&CK** JSON dataset (`enterprise-attack.json`), identifies all **course-of-action** objects (mitigations), and maps them to the **attack-patterns** (techniques) they mitigate. The reason for building it this way is to ensure the model can quickly adapt if/when MITRE ATT&CK is extended to include additional Mitigations or new mappings between Techniques and Mitigations. All you need to do is download the new Enterprise Attack JSON file and the model will populate the CSV with the latest information.
+This script is core to defining the resistance strength component of FAIR. It constructs the baseline CSV used across the rest of the system for the aggregation of control strength up to each in scope MITRE ATT&CK Tactic. It builds a list of unique Mitigations using MITRE’s **Enterprise ATT&CK** JSON dataset (`enterprise-attack.json`), identifies all **course-of-action** objects (mitigations), and maps them to the **attack patterns** (techniques) they mitigate. The reason for building it this way is to ensure the model can quickly adapt if/when the MITRE ATT&CK framework is extended to include additional Mitigations or new mappings between Techniques and Mitigations. All you need to do is download the new Enterprise Attack JSON file and the model will populate the CSV with the latest information.
 
 
-Note: I haven't tested this yet, but in theory this would also allow the model to easily support the other MITRE ATT&CK matrices (ICS and Mobile) 
+Note: I haven't tested this yet, but in theory this would also allow the model to easily support the other MITRE ATT&CK matrices (ICS and Mobile).
 
 
 Each mitigation is scored by:
@@ -84,7 +84,7 @@ Analysts can manually edit `Control_Min` and `Control_Max` within the generated 
 ## 2. `build_technique_relevance_template.py`
 
 ### Purpose
-This script is central to enabling MITRE ATT&CK Technique aware risk modeling. Many threat intelligence feeds will provide details on the preferred or typical Techniques that threat actors utilize. The CSV template produce by this script allows and analyst to indicate what Techniques they are focused on modeling. This will then flow through the model to customize what Tactics and Mitigations are included in the simulations. This ensures the simulation only models **tactics and mitigations** that are relevant to the entity being analyzed (e.g., APT29, FIN7, or campaign C0017).
+This script is central to enabling MITRE ATT&CK Technique aware risk modeling. Many threat intelligence feeds will provide details on the preferred or typical Techniques that threat actors utilize. The CSV template produced by this script allows an analyst to indicate what Techniques they are focused on modeling. This will then flow through the model to customize what Tactics and Mitigations are included in the simulations. This ensures the simulation only models **tactics and mitigations** that are relevant to the entity being analyzed (e.g., APT29, FIN7, or campaign C0017).
 
 
 The script generates `technique_relevance.csv`, which the analyst will use to **scope** the risk model to specific threat actors, malware families, or campaigns.
@@ -125,7 +125,7 @@ Some additional context on the *impact gating* reference below in the flow summa
 - The Data Backup mitigation will reduce the primary impacts (productivity and response) only if the Data Backup Mitigation is tied to an in scope Impact Technique.
 
 
-There are also a number of Mitigations that are intentionally under-weighted in the control strength aggregation logic. The reason for this is that there are some controls that do not directly reduce the likelihood or impact of an event. These controls typically exist primarily to identify deviations in or to inform the scope of other controls. An example would be vulnerability scanning. Scanning systems on its own doesn't do anything to reduce risk. What it does is provide monitoring and insight in to the effectiveness of patching processes and can inform management's prioritization of future patching. This concept is laid out in the FAIR-CAM standard that you can find on the FAIR Institute site, if you are interested in learning more.
+There are also a number of Mitigations that are intentionally under-weighted in the control strength aggregation logic. The reason for this is that there are some controls that do not directly reduce the likelihood or impact of an event. These controls typically exist primarily to identify deviations in or to inform the scope of other controls. An example would be vulnerability scanning. Scanning systems on its own doesn't do anything to reduce risk. What it does is provide monitoring and insight into the effectiveness of patching processes and can inform management's prioritization of future patching. This concept is laid out in the FAIR-CAM standard that you can find on the FAIR Institute site if you are interested in learning more.
 
 
 ### Flow Summary
@@ -165,12 +165,12 @@ There is a lot going on in this script and I'll do my best to explain it all and
 
 
 Starting out there are the equivalents of all of the nodes in FAIR taxonomy, these are:
-- **Threat Event Frequency (TEF):** these are captured in the `CI_MIN_FREQ` and `CI_MAX_FREQ` variables. This model users a 90% confidence interval estimate of the minimum and maximum values to generate a lognormal distribution to represent the frequency that you expect your organization will encounter the threat actor(s) you are modeling.
+- **Threat Event Frequency (TEF):** these are captured in the `CI_MIN_FREQ` and `CI_MAX_FREQ` variables. This model uses a 90% confidence interval estimate of the minimum and maximum values to generate a lognormal distribution to represent the frequency that you expect your organization will encounter the threat actor(s) you are modeling.
 - **Threat Capability (TCap):** the variable `THREAT_CAPABILITY_RANGE` is used to capture this range. Again this is based on a 90% confidence interval and reflects the estimated range of threat actors resourcing and abilities. This is used in modeling whether the threat actors capabilities are stronger than the control strength when modeling the attacker progression through the MITRE ATT&CK kill chain.
 - **Threat Actor Adaptability:** This is something that is a bit unique to this model and operates along with TCap in modeling the success of a threat actor. While TCap is used to model whether an attacker is able to overcome the strength of your controls, adaptability is used primarily in modeling attackers ability to respond after failure. The model permits attacker to retry or fallback when they fail to overcome the controls within a Tactic. Adaptability helps determine the success of any retries or fallbacks. This allows you to decouple the ideas of how well resourced or skilled an attacker is from their ability to be nimble and react to failures (i.e. do they persist or do they just give up). Other variables that play into the modeling of attacker behavior are `MAX_RETRIES_PER_STAGE`, `FALLBACK_PROB`, and `DETECT_*` variables.
 - **Control/ Resistance Strength:** See discussion above of `mitre_control_strength_dashboard.py`
-- **Primary Losses:** capture the types of losses that an analyst would expect to see in any successful event that relate to the organization that was attacked. These values are captured in `loss_q5_q95` variables as Productivity and ResponseContainment. These again are captured as 90% confidence intervals and represent dollars. In the default version of the script you will notice that the numbers use underscores instead of commas, this is standard for number in Python code. You can also enter these a simple integers without any under scores or commas.
-- **Secondary Losses:** captures losses that result from external parties responses to an event, such as customers or regulators. These losses are also captured in `loss_q5_q95` in the variables RegulatoryLegal and ReputationCompetitive. The secondary losses have another set of variables captured in `pareto_defaults`, also as RegulatoryLegal and ReputationCompetitive. This variable captures the small probability of very large (long tail) secondary losses that can materialize when an event is really bad (i.e. a very large amount of data is lost or you are the source of a very significant supply chain event, such as the SolarWinds breach).
+- **Primary Losses:** capture the types of losses that an analyst would expect to see in any successful event that relate to the organization that was attacked. These values are captured in `loss_q5_q95` variables as Productivity and ResponseContainment. These again are captured as 90% confidence intervals and represent dollars. In the default version of the script you will notice that the numbers use underscores instead of commas; this is standard for number in Python code. You can also enter these as simple integers without any underscores or commas.
+- **Secondary Losses:** captures losses that result from external parties responses to an event, such as customers or regulators. These losses are also captured in `loss_q5_q95` in the variables RegulatoryLegal and ReputationCompetitive. The secondary losses have another set of variables captured in `pareto_defaults`, as RegulatoryLegal and ReputationCompetitive. This variable captures the small probability of very large (long tail) secondary losses that can materialize when an event is really bad (i.e. a very large amount of data is lost or you are the source of a very significant supply-chain event, such as the SolarWinds breach).
 
 
 There are several other variables that play varying roles in the model that are included in the table below. But the ones described above are the primary ones I assume most analysts would want to tune to their environment.
@@ -279,10 +279,10 @@ This design allows analysts to plug in new threat profiles or updated control da
 ---
 
 ## 6. Agent / Docker Enhancements
-**Notes: At this time I am not planning, nor am I willing, to share the code for the risk analysis Agent. That is a potential level of risk/exposure I am not willing to personally assume.** This is included only as inspiration to show you what is possible using the core scripts as a starting point.
+**Notes: at this time I am neither planning nor willing to share the code for the risk analysis Agent. That is a potential level of risk/exposure I am not willing to personally assume.** This is included only as inspiration to show you what is possible using the core scripts as a starting point.
 
 
-While the public model includes the four standalone scripts described above, I will discuss here how I have personally enhance and extended the functionality. What I describe is my own implementation of a simple program that functions as an **autonomous FAIR–MITRE risk analysis Agent** running inside a Docker container.
+While the public model includes the four standalone scripts described above, I will discuss here how I have personally enhanced and extended the functionality. What I describe is my own implementation of a simple program that functions as an **autonomous FAIR–MITRE risk analysis Agent** running inside a Docker container.
 
 
 ### Core Agent Capabilities
