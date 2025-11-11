@@ -316,6 +316,7 @@ Planned functions include:
 - **Assumption Documentation:** Each run generates a structured narrative summarizing model rationale and parameter decisions.  
 - **Human-in-the-loop Feedback:** Human reviewers approve or adjust LLM-suggested parameter updates, creating a feedback learning cycle.  
 - **Threat Intelligence Parsing:** The LLM automatically extracts relevant ATT&CK techniques from narrative threat reports to seed the relevance CSV.
+- **Improved Data Management:** Move from saving data in CSV and JSON files to a single SQLite database.
 
 
 This is all still a work in progress, but ultimately the aim would be to create an autonomous tier one **Agentic AI** risk analyst. That could leverage the core risk model in conjunction with MITRE ATT&CK Procedures, threat intelligence blogs and other sources to automatically perform risk analysis of the threat actors of greatest concern to an organization. The Agent would be able to adjust and log it s assumptions, perform the risk analysis, and receive feedback on those assumptions to inform/refine future analysis.
