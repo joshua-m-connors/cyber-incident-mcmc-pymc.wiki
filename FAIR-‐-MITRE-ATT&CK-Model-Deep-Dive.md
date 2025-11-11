@@ -312,13 +312,13 @@ Now this is great, but it also has a number of limitations. The Agent currently 
 ### Conceptual LLM Integration (Future Enhancement)
 The next stage of development involves integrating a **Language Model (LLM)** layer to make the Agent self-tuning and context-aware.  
 Planned functions include:
-- **Adaptive Variable Tuning:** The LLM reviews past model outputs and tunes parameters such as TEF, capability, and adaptability ranges.  
+- **Adaptive Variable Tuning:** The LLM reviews past model outputs and tunes parameters such as TEF, capability, adaptability, losses and control strength ranges (i.e. lower MFA control strength for a threat actor with a track record of bypassing MFA).  
 - **Assumption Documentation:** Each run generates a structured narrative summarizing model rationale and parameter decisions.  
 - **Human-in-the-loop Feedback:** Human reviewers approve or adjust LLM-suggested parameter updates, creating a feedback learning cycle.  
 - **Threat Intelligence Parsing:** The LLM automatically extracts relevant ATT&CK techniques from narrative threat reports to seed the relevance CSV.
 
 
-This is all still very preliminary, but ultimately the aim would be to create an autonomous tier one **Agentic AI** risk analyst. That could leverage the core risk model in conjunction with MITRE ATT&CK Procedures, threat intelligence blogs and other sources to automatically perform risk analysis of the threat actors of greatest concern to an organization. The Agent would be able to adjust and log it s assumptions, perform the risk analysis, and receive feedback on those assumptions to inform/refine future analysis.
+This is all still a work in progress, but ultimately the aim would be to create an autonomous tier one **Agentic AI** risk analyst. That could leverage the core risk model in conjunction with MITRE ATT&CK Procedures, threat intelligence blogs and other sources to automatically perform risk analysis of the threat actors of greatest concern to an organization. The Agent would be able to adjust and log it s assumptions, perform the risk analysis, and receive feedback on those assumptions to inform/refine future analysis.
 
 
 At the end of the day I don't think this Agent could ever fully replace a human risk analyst, but I do think it could function pretty well as a tier one analyst and/or at the very least provide an initial analysis that could then be refined by a human analyst. 
