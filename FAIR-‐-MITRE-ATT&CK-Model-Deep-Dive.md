@@ -321,6 +321,7 @@ Planned functions include:
 - **Human-in-the-loop Feedback:** Human reviewers approve or adjust LLM tuned parameters from previous risk analysis runs creating a feedback learning cycle.
 - **Improved Data Management:** Move from saving data in CSV and JSON files to a single SQLite database (CSV and JSON files are still produced, but now primarily function as backups and audit trails).
 - **LLM Cost Management:** The Agent will store assumptions and information on prior work, such as analyzing the corpus and threat intelligence feeds, to avoid reviewing the same data again and again. This is meant to limit the costs of repeated calls to the LLM to analyze the same data.
+- **Containerization:** to hopefully improve security and portability, containerize (e.g. Docker) the Agent.
 
 
 This is all still a work in progress, but ultimately the aim would be to create an autonomous tier one **Agentic AI** risk analyst. That could leverage the core risk model in conjunction with MITRE ATT&CK Procedures, threat intelligence blogs and other sources to automatically perform risk analysis of the threat actors of greatest concern to an organization. The Agent would be able to adjust and log it s assumptions, perform the risk analysis, and receive feedback on those assumptions to inform/refine future analysis.
