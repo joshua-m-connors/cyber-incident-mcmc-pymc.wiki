@@ -311,6 +311,8 @@ Now this is great, but it also has a number of limitations. The Agent currently 
 
 ### Conceptual LLM Integration (Future Enhancement)
 The next stage of development involves integrating a **Language Model (LLM)** layer to make the Agent self-tuning and context-aware.  
+
+
 Planned functions include:
 - **Corpus Building and Utilization:** A collection of vetted reports (e.g. Verizon DBIR, Cyentia IRIS, etc.) are gathered and the text, tables, and chart are extracted and turned into a corpus that the Agent can utilize to guide the adaptive variable tuning.
 - **Threat Intelligence Parsing:** The LLM automatically extracts relevant ATT&CK techniques from narrative threat reports, supplementing the data obtained from the MITRE ATT&CK Procedures, to seed the relevance CSV.
@@ -318,6 +320,7 @@ Planned functions include:
 - **Assumption Documentation:** Each run generates a structured narrative summarizing model rationale and parameter decisions.  
 - **Human-in-the-loop Feedback:** Human reviewers approve or adjust LLM tuned parameters from previous risk analysis runs creating a feedback learning cycle.
 - **Improved Data Management:** Move from saving data in CSV and JSON files to a single SQLite database (CSV and JSON files are still produced, but now primarily function as backups and audit trails).
+- **LLM Cost Management:** The Agent will store assumptions and information on prior work, such as analyzing the corpus and threat intelligence feeds, to avoid reviewing the same data again and again. This is meant to limit the costs of repeated calls to the LLM to analyze the same data.
 
 
 This is all still a work in progress, but ultimately the aim would be to create an autonomous tier one **Agentic AI** risk analyst. That could leverage the core risk model in conjunction with MITRE ATT&CK Procedures, threat intelligence blogs and other sources to automatically perform risk analysis of the threat actors of greatest concern to an organization. The Agent would be able to adjust and log it s assumptions, perform the risk analysis, and receive feedback on those assumptions to inform/refine future analysis.
