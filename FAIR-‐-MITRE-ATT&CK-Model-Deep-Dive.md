@@ -313,11 +313,11 @@ Now this is great, but it also has a number of limitations. The Agent currently 
 The next stage of development involves integrating a **Language Model (LLM)** layer to make the Agent self-tuning and context-aware.  
 Planned functions include:
 - **Corpus Building and Utilization:** A collection of vetted reports (e.g. Verizon DBIR, Cyentia IRIS, etc.) are gathered and the text, tables, and chart are extracted and turned into a corpus that the Agent can utilize to guide the adaptive variable tuning.
-- **Threat Intelligence Parsing:** The LLM automatically extracts relevant ATT&CK techniques from narrative threat reports to seed the relevance CSV.
+- **Threat Intelligence Parsing:** The LLM automatically extracts relevant ATT&CK techniques from narrative threat reports, supplementing the data obtained from the MITRE ATT&CK Procedures, to seed the relevance CSV.
 - **Adaptive Variable Tuning:** The LLM reviews the corpus and threat intelligence feeds to tune parameters such as TEF, capability, adaptability, losses and control strength ranges (i.e. lower MFA control strength for a threat actor with a track record of bypassing MFA).  
 - **Assumption Documentation:** Each run generates a structured narrative summarizing model rationale and parameter decisions.  
-- **Human-in-the-loop Feedback:** Human reviewers approve or adjust LLM tuned parameters creating a feedback learning cycle.  
-- **Improved Data Management:** Move from saving data in CSV and JSON files to a single SQLite database.
+- **Human-in-the-loop Feedback:** Human reviewers approve or adjust LLM tuned parameters from previous risk analysis runs creating a feedback learning cycle.
+- **Improved Data Management:** Move from saving data in CSV and JSON files to a single SQLite database (CSV and JSON files are still produced, but now primarily function as backups and audit trails).
 
 
 This is all still a work in progress, but ultimately the aim would be to create an autonomous tier one **Agentic AI** risk analyst. That could leverage the core risk model in conjunction with MITRE ATT&CK Procedures, threat intelligence blogs and other sources to automatically perform risk analysis of the threat actors of greatest concern to an organization. The Agent would be able to adjust and log it s assumptions, perform the risk analysis, and receive feedback on those assumptions to inform/refine future analysis.
