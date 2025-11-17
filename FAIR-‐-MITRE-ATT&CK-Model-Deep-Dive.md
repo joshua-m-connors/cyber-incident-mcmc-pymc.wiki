@@ -286,14 +286,14 @@ While the public model includes the four standalone scripts described above, I w
 
 
 ### Core Agent Capabilities
-- **Automated daily actor assessments** pulling live threat data (e.g., CISA KEV, Mandiant, MITRE).  
+- **Automated daily actor assessments** pulling live threat data (e.g., Microsoft Security, SentinelOne, CISA, Cisco Talos, etc.).  
 - **Batch modeling of multiple actors**, each generating their own risk outputs.  
 - **Dynamic file management**, with all results timestamped and organized by actor.  
 - **Self-healing file logic**, ensuring outputs persist across container restarts.  
 - **Automatic detection of ATT&CK dataset updates.**
 
 
-The Agent has a number of capabilities that help streamline the process of performing threat group (MITRE ATT&CK Procedures) risk analyses. The Agent currently extracts all of the threat actors from the MITRE ATT&CK JSON file discussed above. It then compares that list of threat actors against a list of threat intelligence blog feeds (RSS) to understand how often those threat actors are mentioned. Using this data the Agent can provide a score for each threat actor representing its estimate of which threat actors are of greatest concern. I then have access to a web UI that allows me to provide my own input on the automated scoring, pushing particular threat actors up or down the list.
+The Agent has a number of capabilities that help streamline the process of performing threat group (MITRE ATT&CK Procedures) risk analyses. The Agent currently extracts all of the threat actors from the MITRE ATT&CK JSON file discussed above. It then compares that list of threat actors against a list of threat intelligence blog feeds (RSS, and while being sure to respect robot.txt) to understand how often those threat actors are mentioned. Using this data the Agent can provide a score for each threat actor representing its estimate of which threat actors are of greatest concern. I then have access to a web UI that allows me to provide my own input on the automated scoring, pushing particular threat actors up or down the list.
 
 
 The Agent then uses the scores to perform an automated risk analysis, using the core MCMC model scripts, for the top two threat actors. In performing the analysis it is able to generate the appropriate Technique Relevance CSV for each threat actor to ensure the analysis is reflective of the particular attack path(es) the actors utilize. Once the analysis is complete it then sends me a email containing the summary risk analysis results and the loss exceedance curves for those two threat actors.
