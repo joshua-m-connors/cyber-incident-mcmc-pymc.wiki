@@ -312,10 +312,11 @@ Now this is great, but it also has a number of limitations. The Agent currently 
 ### Conceptual LLM Integration (Future Enhancement)
 The next stage of development involves integrating a **Language Model (LLM)** layer to make the Agent self-tuning and context-aware.  
 Planned functions include:
-- **Adaptive Variable Tuning:** The LLM reviews past model outputs and tunes parameters such as TEF, capability, adaptability, losses and control strength ranges (i.e. lower MFA control strength for a threat actor with a track record of bypassing MFA).  
-- **Assumption Documentation:** Each run generates a structured narrative summarizing model rationale and parameter decisions.  
-- **Human-in-the-loop Feedback:** Human reviewers approve or adjust LLM-suggested parameter updates, creating a feedback learning cycle.  
+- **Corpus Building and Utilization:** A collection of vetted reports (e.g. Verizon DBIR, Cyentia IRIS, etc.) are gathered and the text, tables, and chart are extracted and turned into a corpus that the Agent can utilize to guide the adaptive variable tuning.
 - **Threat Intelligence Parsing:** The LLM automatically extracts relevant ATT&CK techniques from narrative threat reports to seed the relevance CSV.
+- **Adaptive Variable Tuning:** The LLM reviews the corpus and threat intelligence feeds to tune parameters such as TEF, capability, adaptability, losses and control strength ranges (i.e. lower MFA control strength for a threat actor with a track record of bypassing MFA).  
+- **Assumption Documentation:** Each run generates a structured narrative summarizing model rationale and parameter decisions.  
+- **Human-in-the-loop Feedback:** Human reviewers approve or adjust LLM tuned parameters creating a feedback learning cycle.  
 - **Improved Data Management:** Move from saving data in CSV and JSON files to a single SQLite database.
 
 
@@ -339,7 +340,6 @@ The modular design means that users can extend it — from simple CSV editing to
 FAIR–MITRE ATT&CK Quantitative Cyber Risk Framework
 
 Copyright 2025 Joshua M. Connors
-
 
 Licensed under the Apache License, Version 2.0.
 
